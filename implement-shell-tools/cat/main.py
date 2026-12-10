@@ -9,6 +9,20 @@ PADDING_AMOUNT = 6
 SPACE = " "
 
 
+def numbered_print(lines, args):
+    line_index = 1
+    for line in lines:
+        output = ""
+
+        if args.number or args.number_nonblank and line != NEWLINE:
+            output += str(line_index) + " "
+            line_index += 1
+
+        output += line
+
+        print(output, end="")
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="cat",
@@ -37,7 +51,7 @@ def main():
         try:
             with open(path) as file:
                 if args.number or args.number_nonblank:
-                    print("Print the file line by line")
+                    numbered_print(file.readlines(), args)
                 else:
                     print(file.read(), end="")
 
