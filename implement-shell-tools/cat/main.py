@@ -9,18 +9,20 @@ PADDING_AMOUNT = 6
 SPACE = " "
 
 
-def numbered_print(lines, args):
-    line_index = 1
+def numbered_print(lines, args, line_index):
     for line in lines:
         output = ""
 
         if args.number or args.number_nonblank and line != NEWLINE:
-            output += str(line_index) + " "
+            # original cat uses 6 spaces as padding + TAB
+            output += str(line_index).rjust(PADDING_AMOUNT, " ") + TAB
             line_index += 1
 
         output += line
 
         print(output, end="")
+
+    return line_index
 
 
 def main():
@@ -47,11 +49,12 @@ def main():
     if args.number_nonblank:
         args.number = False
 
+    line_index = 1
     for path in args.file_paths:
         try:
             with open(path) as file:
                 if args.number or args.number_nonblank:
-                    numbered_print(file.readlines(), args)
+                    line_index = numbered_print(file.readlines(), args, line_index)
                 else:
                     print(file.read(), end="")
 
