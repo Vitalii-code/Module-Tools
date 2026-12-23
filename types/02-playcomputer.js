@@ -2,26 +2,30 @@ import process from "node:process";
 import readline from "node:readline";
 
 const rl = readline.createInterface({
-	input: process.stdin,
-	output: process.stdout,
+  input: process.stdin,
+  output: process.stdout,
 });
 
 rl.question("What URL should we fetch?\n> ", async (url) => {
-	const response = await fetch(url);
-	if (!response.ok) {
-		if (response.body.toLowerCase().includes("permission")) {
-			console.error("You didn't have permission to get that URL");
-		} else {
-			console.error(`The request failed - body: ${response.body}`);
-		}
-		process.exit(1);
-	}
+  // the input type of url was wrong when I ran the program with google.com
+  // but I tried https://google.com and it worked
+  const response = await fetch(url);
+  if (!response.ok) {
+    if (response.body.toLowerCase().includes("permission")) {
+      console.error("You didn't have permission to get that URL");
+    } else {
+      console.error(`The request failed - body: ${response.body}`);
+    }
+    process.exit(1);
+  }
 
-	const contents = await response.json();
+  // you don't have to await the response again?
+  // the output of response isn't json so it can't be parsed
+  const contents = await response.json();
 
-	console.log(contents);
+  console.log(contents);
 
-	rl.close();
+  rl.close();
 });
 
 // TASK 2
