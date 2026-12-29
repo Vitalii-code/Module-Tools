@@ -1,10 +1,19 @@
+from enum import Enum
+from collections.abc import Callable
 from dataclasses import dataclass
+
+
+class OS(Enum):
+    ARCH = "Arch"
+    UBUNTU = "Ubuntu"
+    MACOS = "MacOS"
+
 
 @dataclass(frozen=True)
 class Person:
     name: str
     age: int
-    preferred_operating_system: str
+    preferred_operating_system: OS
 
 
 @dataclass(frozen=True)
@@ -13,7 +22,7 @@ class Laptop:
     manufacturer: str
     model: str
     screen_size_in_inches: float
-    operating_system: str
+    operating_system: OS
 
 
 def find_possible_laptops(laptops: list[Laptop], person: Person) -> list[Laptop]:
@@ -25,20 +34,67 @@ def find_possible_laptops(laptops: list[Laptop], person: Person) -> list[Laptop]
 
 
 people = [
-    Person(name="Imran", age=22, preferred_operating_system="ubuntu"),
-    Person(name="Eliza", age=34, preferred_operating_system="arch"),
+    Person(name="Imran", age=22, preferred_operating_system=OS.UBUNTU),
+    Person(name="Eliza", age=34, preferred_operating_system=OS.ARCH),
 ]
 
 laptops = [
-    Laptop(id=1, manufacturer="Dell", model="XPS", screen_size_in_inches=13, operating_system="arch"),
-    Laptop(id=2, manufacturer="Dell", model="XPS", screen_size_in_inches=15, operating_system="ubuntu"),
-    Laptop(id=3, manufacturer="Dell", model="XPS", screen_size_in_inches=15, operating_system="ubuntu"),
-    Laptop(id=4, manufacturer="Apple", model="macBook", screen_size_in_inches=13, operating_system="macos"),
+    Laptop(
+        id=1,
+        manufacturer="Dell",
+        model="XPS",
+        screen_size_in_inches=13,
+        operating_system=OS.ARCH,
+    ),
+    Laptop(
+        id=2,
+        manufacturer="Dell",
+        model="XPS",
+        screen_size_in_inches=15,
+        operating_system=OS.UBUNTU,
+    ),
+    Laptop(
+        id=3,
+        manufacturer="Dell",
+        model="XPS",
+        screen_size_in_inches=15,
+        operating_system=OS.UBUNTU,
+    ),
+    Laptop(
+        id=4,
+        manufacturer="Apple",
+        model="macBook",
+        screen_size_in_inches=13,
+        operating_system=OS.MACOS,
+    ),
 ]
 
-for person in people:
-    possible_laptops = find_possible_laptops(laptops, person)
-    print(f"Possible laptops for {person.name}: {possible_laptops}")
+
+def ask[T](prompt: str, parse: Callable[[str], T], hint: str) -> T:
+    while True:
+        text = input(f"{prompt}: ")
+        if not text:
+            print(f"Error: no input. {hint}")
+            continue
+
+        try:
+            return parse(text)
+        except ValueError:
+            print(f"Error: '{text}' is invalid. {hint}")
+
+
+options = ", ".join(os.value for os in OS)
+name = ask("Name", str, "")
+age = ask("Age", int, "Enter a whole number, e.g. 25")
+os = ask(f"Preferred OS ({options})", OS, f"Choose one of: {options}")
+
+
+print(
+    find_possible_laptops(
+        laptops=laptops,
+        person=Person(name=name, age=age, preferred_operating_system=os),
+    )
+)
 
 # TASK 14
 # The above code currently handles operating systems as strings.
