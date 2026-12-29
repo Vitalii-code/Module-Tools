@@ -1,5 +1,7 @@
 TASK 7:
 Answer the following questions:
 What is the difference between a method and a function?
+# A method is a part of a class but otherwise behaves like a function
 Can you give some advantages of methods over functions?
+# They can use the data already avaliable in that class or call other methods in that class.
 
