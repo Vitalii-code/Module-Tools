@@ -1,14 +1,23 @@
 from dataclasses import dataclass
 
+
 @dataclass(frozen=True)
 class Animal:
     name: str
     size: str
 
+    def __str__(self) -> str:
+        return f"{self.name}, ({self.size} size)"
+
+
 @dataclass(frozen=True)
 class Person:
     name: str
     age: int
+
+    def __str__(self) -> str:
+        return f"{self.name}, ({self.age} years old)"
+
 
 @dataclass(frozen=True)
 class Tree[T]:
@@ -16,9 +25,10 @@ class Tree[T]:
     children: list[T]
 
     def print_tree(self):
-        print(self.parent)
+        print(self.parent.__str__())
         for child in self.children:
-            print(child)
+            print("- " + child.__str__())
+
 
 fatma = Person(name="Fatma", age=4)
 aisha = Person(name="Aisha", age=6)
