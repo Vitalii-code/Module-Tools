@@ -1,17 +1,31 @@
+from datetime import date
+
+
 class Person:
-    def __init__(self, name: str, age: int, preferred_car_brand: str):
+    def __init__(self, name: str, age: date, preferred_car_brand: str):
         self.name = name
         self.age = age
         self.preferred_car_brand = preferred_car_brand
 
+    def is_adult(self) -> bool:
+        today = date.today()
+        born = self.age
+
+        years = (
+            today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+        )
+        return years >= 18
+
+
 def drivers_license_check(person: Person):
-  if person.is_adult():
-    return 'Valid drivers license'
+    if person.is_adult():
+        return "Valid drivers license"
 
-  return 'This person is underage!'
+    return "This person is underage!"
 
-imran = Person("Imran", 22, "Mercedes")
-print(drivers_license_check(imran)) # should return 'Valid drivers license'
+
+imran = Person("Imran", date(year=2004, month=1, day=1), "Mercedes")
+print(drivers_license_check(imran))  # should return 'Valid drivers license'
 
 # TASK 8:
 #
@@ -24,5 +38,5 @@ print(drivers_license_check(imran)) # should return 'Valid drivers license'
 #
 # Try to run your code now and observe how this change breaks your code.
 # What kind of error do you get? Is it helpful in identifying where your next change needs to be?
-#
+# This doesnt break the code but mypy flags it as bad types
 # Now update only the `is_adult` method to fix the error and check everything works correctly.
